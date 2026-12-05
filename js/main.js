@@ -218,7 +218,21 @@
       if (listing.description) card.appendChild(el("p", "listing__desc", listing.description));
 
       const meta = el("ul", "listing__meta");
-      if (listing.address) meta.appendChild(el("li", null, listing.address));
+      if (listing.address) {
+        const addressItem = el("li");
+        if (listing.sample) {
+          addressItem.textContent = listing.address;
+        } else {
+          const addressLink = el("a", null, listing.address);
+          addressLink.href = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(listing.address);
+          addressLink.target = "_blank";
+          addressLink.rel = "noopener noreferrer";
+          addressLink.setAttribute("aria-label", "Open " + listing.address + " in Google Maps");
+          addressItem.appendChild(addressLink);
+        }
+        meta.appendChild(addressItem);
+      }
       if (listing.phone) {
         const li = el("li");
         const digits = listing.phone.replace(/[^\d+]/g, "");
